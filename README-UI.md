@@ -33,7 +33,7 @@ The generated static site is placed in Angular's configured output directory.
 
 ## Personalise before publishing
 
-Update \`src/app/core/config/portfolio.config.ts\` with confirmed name, email, GitHub, and LinkedIn details. Add a real resume PDF under \`src/assets/files/resume.pdf\` only when it is ready. Replace the experience placeholder with verified employer names, dates, responsibilities, and outcomes.
+Update `src/app/core/config/portfolio.config.ts` with confirmed name, email, GitHub, and LinkedIn details. Add a real resume PDF under `src/assets/files/resume.pdf` only when it is ready. Replace the experience placeholder with verified employer names, dates, responsibilities, and outcomes.
 
 ## Current scope
 
@@ -43,3 +43,10 @@ Update \`src/app/core/config/portfolio.config.ts\` with confirmed name, email, G
 - No API calls or database connection in this phase
 
 Backend integration can be considered after the UI is reviewed and finalised.
+
+## Vercel deployment
+
+- Import this repository into Vercel.
+- Select the `dev-ui` branch for the UI-only deployment.
+- Keep the project root as the repository root.
+- Use `npm run build:production` as the build command.
