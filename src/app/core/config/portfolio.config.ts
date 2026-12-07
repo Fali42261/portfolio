@@ -18,7 +18,6 @@ export const PORTFOLIO_CONFIG = {
     linkedin: 'https://www.linkedin.com/in/your-linkedin/'
   },
   assets: {
-    profileImage: 'assets/images/profile-placeholder.svg',
     resume: 'assets/files/resume.pdf'
   }
 } as const;
