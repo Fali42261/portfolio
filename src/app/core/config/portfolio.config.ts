@@ -1,4 +1,5 @@
 export const PORTFOLIO_CONFIG = {
+  // Update your personal details here. The UI reads from this single file.
   identity: {
     name: 'Your Name',
     initials: 'YN',
@@ -9,8 +10,8 @@ export const PORTFOLIO_CONFIG = {
     availability: 'Open to opportunities'
   },
   contact: {
-    email: 'your.email@example.com',
-    apiBaseUrl: 'http://localhost:5000/api'
+    // Replace with the email address you want visitors to contact.
+    email: 'your.email@example.com'
   },
   social: {
     github: 'https://github.com/your-github',
