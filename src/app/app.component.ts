@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PORTFOLIO_CONFIG } from './core/config/portfolio.config';
 
@@ -7,7 +7,7 @@ import { PORTFOLIO_CONFIG } from './core/config/portfolio.config';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="site-shell" [class.theme-cyan]="theme === 'cyan'" [class.theme-amber]="theme === 'amber'" [class.theme-light]="theme === 'light'">
+    <div class="site-shell" [class.theme-system-light]="theme === 'system' && systemPrefersLight" [class.theme-dark]="theme === 'dark'">
     <header class="topbar">
       <a class="brand" href="#home" aria-label="Go to home"><span class="brand-mark">✦</span>{{ config.identity.name }}</a>
       <button class="menu-toggle" type="button" (click)="menuOpen = !menuOpen" [attr.aria-expanded]="menuOpen" aria-controls="main-navigation">
@@ -21,11 +21,10 @@ import { PORTFOLIO_CONFIG } from './core/config/portfolio.config';
         <a href="#contact" class="mobile-contact" (click)="navigateToSection($event, 'contact')">Contact</a>
         <div class="theme-menu" aria-label="Theme options">
           <span class="theme-menu-label">Theme</span>
-          <div class="theme-switcher" role="group" aria-label="Choose colour theme">
-            <button type="button" class="theme-choice violet" [class.selected]="theme === 'violet'" [attr.aria-pressed]="theme === 'violet'" aria-label="Violet theme" title="Violet theme" (click)="setTheme('violet')"></button>
-            <button type="button" class="theme-choice cyan" [class.selected]="theme === 'cyan'" [attr.aria-pressed]="theme === 'cyan'" aria-label="Ocean theme" title="Ocean theme" (click)="setTheme('cyan')"></button>
-            <button type="button" class="theme-choice amber" [class.selected]="theme === 'amber'" [attr.aria-pressed]="theme === 'amber'" aria-label="Amber theme" title="Amber theme" (click)="setTheme('amber')"></button>
-            <button type="button" class="theme-choice light" [class.selected]="theme === 'light'" [attr.aria-pressed]="theme === 'light'" aria-label="White theme" title="White theme" (click)="setTheme('light')"></button>
+          <div class="theme-switcher" role="group" aria-label="Choose theme">
+            <button type="button" class="theme-choice" [class.selected]="theme === 'system'" [attr.aria-pressed]="theme === 'system'" (click)="setTheme('system')">System</button>
+            <button type="button" class="theme-choice" [class.selected]="theme === 'default'" [attr.aria-pressed]="theme === 'default'" (click)="setTheme('default')">Default</button>
+            <button type="button" class="theme-choice" [class.selected]="theme === 'dark'" [attr.aria-pressed]="theme === 'dark'" (click)="setTheme('dark')">Dark</button>
           </div>
         </div>
       </nav>
@@ -131,11 +130,28 @@ import { PORTFOLIO_CONFIG } from './core/config/portfolio.config';
   `,
   styleUrl: './app.component.scss'
 })
-export class AppComponent {
+export class AppComponent implements OnInit, OnDestroy {
   readonly config = PORTFOLIO_CONFIG;
   readonly year = new Date().getFullYear();
   menuOpen = false;
-  theme: 'violet' | 'cyan' | 'amber' | 'light' = this.readSavedTheme();
+  theme: 'system' | 'default' | 'dark' = this.readSavedTheme();
+  systemPrefersLight = false;
+  private systemThemeQuery?: MediaQueryList;
+  private readonly onSystemThemeChange = (event: MediaQueryListEvent): void => {
+    this.systemPrefersLight = !event.matches;
+  };
+
+  ngOnInit(): void {
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      this.systemThemeQuery = window.matchMedia('(prefers-color-scheme: light)');
+      this.systemPrefersLight = this.systemThemeQuery.matches;
+      this.systemThemeQuery.addEventListener('change', this.onSystemThemeChange);
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.systemThemeQuery?.removeEventListener('change', this.onSystemThemeChange);
+  }
 
   navigateToSection(event: MouseEvent, sectionId: string): void {
     event.preventDefault();
@@ -149,17 +165,17 @@ export class AppComponent {
     }
   }
 
-  setTheme(theme: 'violet' | 'cyan' | 'amber' | 'light'): void {
+  setTheme(theme: 'system' | 'default' | 'dark'): void {
     this.theme = theme;
     try { localStorage.setItem('portfolio-theme', theme); } catch { /* Theme still works for this visit. */ }
   }
 
-  private readSavedTheme(): 'violet' | 'cyan' | 'amber' | 'light' {
+  private readSavedTheme(): 'system' | 'default' | 'dark' {
     try {
       const saved = localStorage.getItem('portfolio-theme');
-      return saved === 'cyan' || saved === 'amber' || saved === 'light' ? saved : 'violet';
+      return saved === 'system' || saved === 'dark' ? saved : 'default';
     } catch {
-      return 'violet';
+      return 'default';
     }
   }
 }
