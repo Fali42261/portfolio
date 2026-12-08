@@ -1,5 +1,5 @@
 :host { display:block; }
-.site-shell { --accent:var(--accent); --accent-soft:var(--accent-soft); --accent-deep:var(--accent-deep); }
+.site-shell { --accent:#a78bfa; --accent-soft:#c4b5fd; --accent-deep:#292845; }
 .site-shell.theme-cyan { --accent:#67d8e8; --accent-soft:#a5f3fc; --accent-deep:#153b49; }
 .site-shell.theme-amber { --accent:#f4b860; --accent-soft:#fcd9a1; --accent-deep:#4a3520; }
 .topbar { height:82px; padding:0 max(6vw,24px); display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #202b3b; background:rgba(13,22,35,.94); position:sticky; top:0; z-index:20; backdrop-filter:blur(16px); }
