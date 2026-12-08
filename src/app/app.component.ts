@@ -6,7 +6,7 @@ import { PORTFOLIO_CONFIG } from './core/config/portfolio.config';
   selector: 'app-root',
   standalone: true,
   imports: [CommonModule],
-  template: \`
+  template: `
     <header class="topbar">
       <a class="brand" href="#home" aria-label="Go to home"><span class="brand-mark">✦</span>{{ config.identity.name }}</a>
       <button class="menu-toggle" type="button" (click)="menuOpen = !menuOpen" [attr.aria-expanded]="menuOpen" aria-controls="main-navigation">
@@ -116,7 +116,7 @@ import { PORTFOLIO_CONFIG } from './core/config/portfolio.config';
       <section class="contact-section" id="contact"><div class="section-shell contact-inner"><div><div class="section-kicker">07 / CONTACT</div><h2>Have a good idea?<br><span>Let's build it.</span></h2><p>Open to discussing engineering opportunities and interesting software projects.</p></div><div class="contact-links"><a [href]="'mailto:' + config.contact.email">{{ config.contact.email }} <span>↗</span></a><a [href]="config.social.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a><a [href]="config.social.github" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a></div></div></section>
     </main>
     <footer class="footer section-shell"><span>© {{ year }} {{ config.identity.name }}. Built with care.</span><a href="#home">Back to top ↑</a></footer>
-  \`,
+  `,
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
