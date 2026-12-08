@@ -7,24 +7,28 @@ import { PORTFOLIO_CONFIG } from './core/config/portfolio.config';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="site-shell" [class.theme-cyan]="theme === 'cyan'" [class.theme-amber]="theme === 'amber'">
+    <div class="site-shell" [class.theme-cyan]="theme === 'cyan'" [class.theme-amber]="theme === 'amber'" [class.theme-light]="theme === 'light'">
     <header class="topbar">
       <a class="brand" href="#home" aria-label="Go to home"><span class="brand-mark">✦</span>{{ config.identity.name }}</a>
       <button class="menu-toggle" type="button" (click)="menuOpen = !menuOpen" [attr.aria-expanded]="menuOpen" aria-controls="main-navigation">
         <span></span><span></span><span class="sr-only">Toggle navigation</span>
       </button>
       <nav id="main-navigation" [class.is-open]="menuOpen" aria-label="Main navigation">
-        <a href="#about" (click)="scrollToSection('about')">About</a>
-        <a href="#skills" (click)="scrollToSection('skills')">Skills</a>
-        <a href="#experience" (click)="scrollToSection('experience')">Experience</a>
-        <a href="#projects" (click)="scrollToSection('projects')">Projects</a>
-        <a href="#contact" class="mobile-contact" (click)="scrollToSection('contact')">Contact</a>
+        <a href="#about" (click)="navigateToSection($event, 'about')">About</a>
+        <a href="#skills" (click)="navigateToSection($event, 'skills')">Skills</a>
+        <a href="#experience" (click)="navigateToSection($event, 'experience')">Experience</a>
+        <a href="#projects" (click)="navigateToSection($event, 'projects')">Projects</a>
+        <a href="#contact" class="mobile-contact" (click)="navigateToSection($event, 'contact')">Contact</a>
+        <div class="theme-menu" aria-label="Theme options">
+          <span class="theme-menu-label">Theme</span>
+          <div class="theme-switcher" role="group" aria-label="Choose colour theme">
+            <button type="button" class="theme-choice violet" [class.selected]="theme === 'violet'" [attr.aria-pressed]="theme === 'violet'" aria-label="Violet theme" title="Violet theme" (click)="setTheme('violet')"></button>
+            <button type="button" class="theme-choice cyan" [class.selected]="theme === 'cyan'" [attr.aria-pressed]="theme === 'cyan'" aria-label="Ocean theme" title="Ocean theme" (click)="setTheme('cyan')"></button>
+            <button type="button" class="theme-choice amber" [class.selected]="theme === 'amber'" [attr.aria-pressed]="theme === 'amber'" aria-label="Amber theme" title="Amber theme" (click)="setTheme('amber')"></button>
+            <button type="button" class="theme-choice light" [class.selected]="theme === 'light'" [attr.aria-pressed]="theme === 'light'" aria-label="White theme" title="White theme" (click)="setTheme('light')"></button>
+          </div>
+        </div>
       </nav>
-      <div class="theme-switcher" role="group" aria-label="Choose colour theme">
-        <button type="button" class="theme-choice violet" [class.selected]="theme === 'violet'" [attr.aria-pressed]="theme === 'violet'" aria-label="Violet theme" title="Violet theme" (click)="setTheme('violet')"></button>
-        <button type="button" class="theme-choice cyan" [class.selected]="theme === 'cyan'" [attr.aria-pressed]="theme === 'cyan'" aria-label="Ocean theme" title="Ocean theme" (click)="setTheme('cyan')"></button>
-        <button type="button" class="theme-choice amber" [class.selected]="theme === 'amber'" [attr.aria-pressed]="theme === 'amber'" aria-label="Amber theme" title="Amber theme" (click)="setTheme('amber')"></button>
-      </div>
       <a class="nav-cta" href="#contact">Let's talk <span>↗</span></a>
     </header>
 
@@ -131,22 +135,29 @@ export class AppComponent {
   readonly config = PORTFOLIO_CONFIG;
   readonly year = new Date().getFullYear();
   menuOpen = false;
-  theme: 'violet' | 'cyan' | 'amber' = this.readSavedTheme();
+  theme: 'violet' | 'cyan' | 'amber' | 'light' = this.readSavedTheme();
 
-  scrollToSection(sectionId: string): void {
+  navigateToSection(event: MouseEvent, sectionId: string): void {
+    event.preventDefault();
     this.menuOpen = false;
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const target = document.getElementById(sectionId);
+    const headerHeight = document.querySelector('.topbar')?.getBoundingClientRect().height ?? 82;
+    if (target) {
+      const top = target.getBoundingClientRect().top + window.scrollY - headerHeight - 18;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      history.replaceState(null, '', '#' + sectionId);
+    }
   }
 
-  setTheme(theme: 'violet' | 'cyan' | 'amber'): void {
+  setTheme(theme: 'violet' | 'cyan' | 'amber' | 'light'): void {
     this.theme = theme;
     try { localStorage.setItem('portfolio-theme', theme); } catch { /* Theme still works for this visit. */ }
   }
 
-  private readSavedTheme(): 'violet' | 'cyan' | 'amber' {
+  private readSavedTheme(): 'violet' | 'cyan' | 'amber' | 'light' {
     try {
       const saved = localStorage.getItem('portfolio-theme');
-      return saved === 'cyan' || saved === 'amber' ? saved : 'violet';
+      return saved === 'cyan' || saved === 'amber' || saved === 'light' ? saved : 'violet';
     } catch {
       return 'violet';
     }
