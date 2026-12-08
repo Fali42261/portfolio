@@ -42,7 +42,7 @@ import { PORTFOLIO_CONFIG } from './core/config/portfolio.config';
           <div class="hero-meta"><span><strong>{{ config.identity.experienceYears }}</strong> years experience</span><i></i><span>{{ config.identity.location }}</span></div>
         </div>
         <div class="hero-art" aria-label="Faizan Ali profile and software engineering illustration">
-          <img class="profile-photo" src="https://github.com/Fali42261.png" alt="Faizan Ali profile photo" referrerpolicy="no-referrer">
+          <img class="profile-photo" src="https://avatars.githubusercontent.com/u/317511295?v=4" alt="Faizan Ali profile photo" referrerpolicy="no-referrer">
           <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
           <div class="art-core"><span>&lt;/&gt;</span><small>BUILD · SHIP · IMPROVE</small></div>
           <div class="float-card card-top"><span class="mini-icon">⌘</span><div><b>Clean code</b><small>Built to scale</small></div></div>
@@ -131,9 +131,19 @@ export class AppComponent {
   readonly config = PORTFOLIO_CONFIG;
   readonly year = new Date().getFullYear();
   menuOpen = false;
-  theme: 'violet' | 'cyan' | 'amber' = 'violet';
+  theme: 'violet' | 'cyan' | 'amber' = this.readSavedTheme();
 
   setTheme(theme: 'violet' | 'cyan' | 'amber'): void {
     this.theme = theme;
+    try { localStorage.setItem('portfolio-theme', theme); } catch { /* Theme still works for this visit. */ }
+  }
+
+  private readSavedTheme(): 'violet' | 'cyan' | 'amber' {
+    try {
+      const saved = localStorage.getItem('portfolio-theme');
+      return saved === 'cyan' || saved === 'amber' ? saved : 'violet';
+    } catch {
+      return 'violet';
+    }
   }
 }
