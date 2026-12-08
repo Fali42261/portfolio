@@ -7,6 +7,7 @@ import { PORTFOLIO_CONFIG } from './core/config/portfolio.config';
   standalone: true,
   imports: [CommonModule],
   template: `
+    <div class="site-shell" [class.theme-cyan]="theme === 'cyan'" [class.theme-amber]="theme === 'amber'">
     <header class="topbar">
       <a class="brand" href="#home" aria-label="Go to home"><span class="brand-mark">✦</span>{{ config.identity.name }}</a>
       <button class="menu-toggle" type="button" (click)="menuOpen = !menuOpen" [attr.aria-expanded]="menuOpen" aria-controls="main-navigation">
@@ -19,6 +20,11 @@ import { PORTFOLIO_CONFIG } from './core/config/portfolio.config';
         <a href="#projects" (click)="menuOpen = false">Projects</a>
         <a href="#contact" class="mobile-contact" (click)="menuOpen = false">Contact</a>
       </nav>
+      <div class="theme-switcher" role="group" aria-label="Choose colour theme">
+        <button type="button" class="theme-choice violet" [class.selected]="theme === 'violet'" [attr.aria-pressed]="theme === 'violet'" aria-label="Violet theme" title="Violet theme" (click)="setTheme('violet')"></button>
+        <button type="button" class="theme-choice cyan" [class.selected]="theme === 'cyan'" [attr.aria-pressed]="theme === 'cyan'" aria-label="Ocean theme" title="Ocean theme" (click)="setTheme('cyan')"></button>
+        <button type="button" class="theme-choice amber" [class.selected]="theme === 'amber'" [attr.aria-pressed]="theme === 'amber'" aria-label="Amber theme" title="Amber theme" (click)="setTheme('amber')"></button>
+      </div>
       <a class="nav-cta" href="#contact">Let's talk <span>↗</span></a>
     </header>
 
@@ -35,7 +41,8 @@ import { PORTFOLIO_CONFIG } from './core/config/portfolio.config';
           </div>
           <div class="hero-meta"><span><strong>{{ config.identity.experienceYears }}</strong> years experience</span><i></i><span>{{ config.identity.location }}</span></div>
         </div>
-        <div class="hero-art" aria-label="Abstract software engineering illustration">
+        <div class="hero-art" aria-label="Faizan Ali profile and software engineering illustration">
+          <img class="profile-photo" src="https://github.com/Fali42261.png" alt="Faizan Ali profile photo" referrerpolicy="no-referrer">
           <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
           <div class="art-core"><span>&lt;/&gt;</span><small>BUILD · SHIP · IMPROVE</small></div>
           <div class="float-card card-top"><span class="mini-icon">⌘</span><div><b>Clean code</b><small>Built to scale</small></div></div>
@@ -116,6 +123,7 @@ import { PORTFOLIO_CONFIG } from './core/config/portfolio.config';
       <section class="contact-section" id="contact"><div class="section-shell contact-inner"><div><div class="section-kicker">07 / CONTACT</div><h2>Have a good idea?<br><span>Let's build it.</span></h2><p>Open to discussing engineering opportunities and interesting software projects.</p></div><div class="contact-links"><a [href]="'mailto:' + config.contact.email">{{ config.contact.email }} <span>↗</span></a><a [href]="config.social.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a><a [href]="config.social.github" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a></div></div></section>
     </main>
     <footer class="footer section-shell"><span>© {{ year }} {{ config.identity.name }}. Built with care.</span><a href="#home">Back to top ↑</a></footer>
+    </div>
   `,
   styleUrl: './app.component.scss'
 })
@@ -123,4 +131,9 @@ export class AppComponent {
   readonly config = PORTFOLIO_CONFIG;
   readonly year = new Date().getFullYear();
   menuOpen = false;
+  theme: 'violet' | 'cyan' | 'amber' = 'violet';
+
+  setTheme(theme: 'violet' | 'cyan' | 'amber'): void {
+    this.theme = theme;
+  }
 }
