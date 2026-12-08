@@ -1,8 +1,8 @@
 export const PORTFOLIO_CONFIG = {
   // Update your personal details here. The UI reads from this single file.
   identity: {
-    name: 'Your Name',
-    initials: 'YN',
+    name: 'Faizan Ali',
+    initials: 'FA',
     role: 'Full Stack Engineer',
     headline: 'Building reliable products from idea to production.',
     experienceYears: '7.7+',
