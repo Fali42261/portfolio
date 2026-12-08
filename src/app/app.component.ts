@@ -14,11 +14,11 @@ import { PORTFOLIO_CONFIG } from './core/config/portfolio.config';
         <span></span><span></span><span class="sr-only">Toggle navigation</span>
       </button>
       <nav id="main-navigation" [class.is-open]="menuOpen" aria-label="Main navigation">
-        <a href="#about" (click)="menuOpen = false">About</a>
-        <a href="#skills" (click)="menuOpen = false">Skills</a>
-        <a href="#experience" (click)="menuOpen = false">Experience</a>
-        <a href="#projects" (click)="menuOpen = false">Projects</a>
-        <a href="#contact" class="mobile-contact" (click)="menuOpen = false">Contact</a>
+        <a href="#about" (click)="scrollToSection('about')">About</a>
+        <a href="#skills" (click)="scrollToSection('skills')">Skills</a>
+        <a href="#experience" (click)="scrollToSection('experience')">Experience</a>
+        <a href="#projects" (click)="scrollToSection('projects')">Projects</a>
+        <a href="#contact" class="mobile-contact" (click)="scrollToSection('contact')">Contact</a>
       </nav>
       <div class="theme-switcher" role="group" aria-label="Choose colour theme">
         <button type="button" class="theme-choice violet" [class.selected]="theme === 'violet'" [attr.aria-pressed]="theme === 'violet'" aria-label="Violet theme" title="Violet theme" (click)="setTheme('violet')"></button>
@@ -132,6 +132,11 @@ export class AppComponent {
   readonly year = new Date().getFullYear();
   menuOpen = false;
   theme: 'violet' | 'cyan' | 'amber' = this.readSavedTheme();
+
+  scrollToSection(sectionId: string): void {
+    this.menuOpen = false;
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   setTheme(theme: 'violet' | 'cyan' | 'amber'): void {
     this.theme = theme;
