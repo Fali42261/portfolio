@@ -1,5 +1,5 @@
 :host { display:block; }
-.site-shell { --accent:#a78bfa; --accent-soft:#c4b5fd; --accent-deep:#292845; }
+.site-shell { min-height:100vh; background:#101827; --accent:#a78bfa; --accent-soft:#c4b5fd; --accent-deep:#292845; }
 .site-shell.theme-cyan { --accent:#67d8e8; --accent-soft:#a5f3fc; --accent-deep:#153b49; }
 .site-shell.theme-amber { --accent:#f4b860; --accent-soft:#fcd9a1; --accent-deep:#4a3520; }
 .site-shell.theme-light { background:#f7f8fc; color:#172033; color-scheme:light; --accent:#7652c8; --accent-soft:#5d3da8; --accent-deep:#eee9fa; }
